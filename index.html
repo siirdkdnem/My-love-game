@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#2a0620">
+<title>دنیای عشق هانیه ❤️</title>
+<style>
+:root{
+  --pink:#ff8ac4;
+  --pink-2:#ff4d94;
+  --red:#ff2e63;
+  --purple:#b06bff;
+  --gold:#ffd166;
+  --txt:#fff2f8;
+  --muted:#f0bcd8;
+  --glass:rgba(255,255,255,.09);
+  --glass-brd:rgba(255,255,255,.18);
+  --shadow:0 18px 40px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;margin:0;padding:0;}
+body{
+  font-family:"Vazirmatn","IRANSans","Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--txt);
+  background:
+    radial-gradient(1200px 800px at 10% 0%, rgba(190,60,150,.55), transparent 60%),
+    radial-gradient(900px 700px at 92% 8%, rgba(130,55,215,.45), transparent 62%),
+    radial-gradient(900px 900px at 50% 115%, rgba(255,60,130,.35), transparent 62%),
+    linear-gradient(160deg,#26041c 0%,#3d0a2c 42%,#180310 100%);
+  background-attachment:fixed;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;}
+
+/* ---------- SCREENS ---------- */
+.screen{
+  position:fixed;inset:0;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transition:opacity .65s ease, visibility .65s ease;
+  z-index:1;overflow:hidden;
+}
+.screen.active{opacity:1;visibility:visible;z-index:3;}
+
+/* ---------- FLOATING BACKGROUND HEARTS ---------- */
+.hearts-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+.bg-heart{position:absolute;bottom:-70px;animation:floatUpBg linear infinite;will-change:transform;}
+@keyframes floatUpBg{
+  0%{transform:translateY(0) rotate(0deg) scale(1);}
+  50%{transform:translateY(-55vh) rotate(180deg) scale(1.12);}
+  100%{transform:translateY(-115vh) rotate(360deg) scale(1);}
+}
+
+/* ---------- LOADING SCREEN ---------- */
+#loadingScreen{align-items:center;justify-content:center;padding:26px;text-align:center;}
+.loading-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;max-width:520px;}
+.load-heart{
+  font-size:clamp(58px,16vw,96px);line-height:1;filter:drop-shadow(0 0 28px rgba(255,77,148,.9));
+  animation:heartbeat 1.6s ease-in-out infinite;
+}
+.load-title{
+  font-size:clamp(20px,5.6vw,34px);font-weight:800;margin:0;letter-spacing:.5px;
+  background:linear-gradient(90deg,#fff,#ffc9e4,#ff8ac4,#fff);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 4s linear infinite;
+  text-shadow:0 0 30px rgba(255,120,180,.35);
+}
+@keyframes shine{to{background-position:220% center;}}
+.loader{
+  width:min(320px,78vw);height:10px;border-radius:99px;overflow:hidden;
+  background:rgba(255,255,255,.14);box-shadow:inset 0 1px 4px rgba(0,0,0,.4);
+  border:1px solid rgba(255,255,255,.16);
+}
+.loader-fill{
+  height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,#ff8ac4,#ff2e63,#b06bff,#ff8ac4);
+  background-size:300% 100%;
+  animation:loadFill 3s linear forwards, shine 2s linear infinite;
+  box-shadow:0 0 18px rgba(255,77,148,.9);
+}
+@keyframes loadFill{from{width:0%;}to{width:100%;}}
+.load-sub{color:var(--muted);font-size:.85rem;margin:0;letter-spacing:.3px;opacity:.9;}
+
+/* ---------- PASSWORD SCREEN ---------- */
+#passwordScreen{align-items:center;justify-content:center;padding:22px;}
+.pass-card{
+  position:relative;z-index:2;width:100%;max-width:430px;padding:30px 22px 26px;
+  border-radius:26px;text-align:center;
+  background:linear-gradient(165deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  border:1px solid var(--glass-brd);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:var(--shadow), 0 0 60px rgba(255,77,148,.18) inset;
+  animation:popIn .7s cubic-bezier(.2,.9,.3,1.4);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(18px);}to{opacity:1;transform:none;}}
+.lock-icon{font-size:44px;filter:drop-shadow(0 0 18px rgba(255,140,200,.8));animation:floaty 3s ease-in-out infinite;}
+@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.pass-card h2{margin:8px 0 4px;font-size:1.4rem;font-weight:800;}
+.hint{
+  margin:0 0 18px;color:#ffd9ec;font-size:1rem;font-weight:600;line-height:1.9;
+  padding:10px 12px;border-radius:14px;background:rgba(255,77,148,.14);
+  border:1px dashed rgba(255,138,196,.5);
+}
+#passInput{
+  width:100%;padding:15px 16px;border-radius:16px;font-size:1.1rem;text-align:center;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);
+  color:#fff;outline:none;transition:.28s;font-family:inherit;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.22);
+}
+#passInput::placeholder{color:rgba(255,255,255,.45);font-size:.92rem;}
+#passInput:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,77,148,.22), inset 0 2px 10px rgba(0,0,0,.2);background:rgba(255,255,255,.14);}
+.btn{
+  border:none;cursor:pointer;border-radius:16px;font-weight:800;font-family:inherit;
+  padding:14px 22px;font-size:1rem;color:#fff;transition:transform .16s ease, box-shadow .25s ease, filter .25s;
+  position:relative;overflow:hidden;
+}
+.btn:active{transform:scale(.96);}
+.btn.primary{
+  width:100%;margin-top:14px;
+  background:linear-gradient(135deg,#ff5fa2,#ff2e63 55%,#b06bff);
+  box-shadow:0 12px 28px rgba(255,46,99,.42), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn.primary:hover{filter:brightness(1.08);box-shadow:0 16px 34px rgba(255,46,99,.55);}
+.btn.small{padding:9px 16px;font-size:.85rem;border-radius:12px;background:linear-gradient(135deg,#ff5fa2,#ff2e63);box-shadow:0 8px 18px rgba(255,46,99,.32);}
+.btn.small[disabled]{background:rgba(255,255,255,.13);color:rgba(255,255,255,.42);box-shadow:none;cursor:not-allowed;}
+.btn.ghost{background:rgba(255,255,255,.12);border:1px solid var(--glass-brd);}
+.btn.danger{background:linear-gradient(135deg,#ff4d4d,#c81e4a);box-shadow:0 10px 24px rgba(200,30,74,.4);}
+.error{
+  color:#ffb3c8;font-size:.86rem;margin:14px 0 0;min-height:20px;font-weight:700;
+  opacity:0;transition:opacity .3s;
+}
+.error.show{opacity:1;}
+.shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97);}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px);}
+  20%,80%{transform:translateX(4px);}
+  30%,50%,70%{transform:translateX(-8px);}
+  40%,60%{transform:translateX(8px);}
+}
+
+/* ---------- GAME SCREEN ---------- */
+#gameScreen{display:flex;flex-direction:column;}
+.game-header{position:relative;z-index:4;padding:10px 12px 6px;flex:0 0 auto;}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.brand{
+  font-size:.82rem;font-weight:800;letter-spacing:.4px;color:#ffd9ec;opacity:.9;
+  text-shadow:0 0 18px rgba(255,120,180,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.top-actions{display:flex;gap:8px;}
+.icon-btn{
+  width:42px;height:42px;border-radius:14px;border:1px solid var(--glass-brd);
+  background:rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:#fff;font-size:1.15rem;display:grid;place-items:center;cursor:pointer;
+  transition:.22s;box-shadow:0 6px 16px rgba(0,0,0,.22);
+}
+.icon-btn:hover{background:rgba(255,255,255,.19);transform:translateY(-2px);}
+.icon-btn:active{transform:scale(.92);}
+.icon-btn.on{background:linear-gradient(135deg,rgba(255,95,162,.55),rgba(176,107,255,.5));border-color:rgba(255,138,196,.6);box-shadow:0 0 22px rgba(255,77,148,.5);}
+
+.love-bar{
+  margin-top:10px;border-radius:20px;padding:10px 16px;
+  background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:1px solid var(--glass-brd);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:var(--shadow), 0 0 40px rgba(255,77,148,.13) inset;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.love-main{display:flex;align-items:baseline;gap:8px;}
+.love-emoji{font-size:1.15rem;filter:drop-shadow(0 0 10px rgba(255,46,99,.9));animation:heartbeat 1.6s ease-in-out infinite;}
+#loveValue{
+  font-size:clamp(1.5rem,6vw,2rem);font-weight:900;letter-spacing:.5px;
+  background:linear-gradient(180deg,#fff,#ffc0dd);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 26px rgba(255,120,180,.55);
+}
+.love-word{font-size:.8rem;color:var(--muted);font-weight:700;}
+.love-meta{display:flex;gap:12px;font-size:.72rem;color:var(--muted);flex-wrap:wrap;}
+.love-meta b{color:#fff;font-weight:800;}
+
+.save-indicator{
+  position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(10px);
+  background:rgba(20,5,15,.85);border:1px solid rgba(255,138,196,.45);color:#ffd9ec;
+  padding:7px 16px;border-radius:99px;font-size:.74rem;font-weight:700;
+  opacity:0;pointer-events:none;transition:.35s;z-index:90;
+  box-shadow:0 8px 22px rgba(0,0,0,.45);
+}
+.save-indicator.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+#content{
+  flex:1 1 auto;overflow-y:auto;overflow-x:hidden;position:relative;z-index:2;
+  padding:6px 14px 20px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+#content::-webkit-scrollbar{width:6px;}
+#content::-webkit-scrollbar-thumb{background:rgba(255,138,196,.35);border-radius:99px;}
+
+.section{display:none;}
+.section.active{display:block;animation:fadeUp .42s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+.sec-title{font-size:1.05rem;font-weight:900;margin:14px 0 4px;display:flex;align-items:center;gap:8px;}
+.sec-sub{font-size:.76rem;color:var(--muted);margin:0 0 12px;}
+
+/* ---------- HOME ---------- */
+.heart-stage{display:flex;align-items:center;justify-content:center;padding:18px 0 6px;position:relative;}
+.heart-btn{
+  position:relative;width:clamp(150px,46vw,200px);height:clamp(150px,46vw,200px);
+  border-radius:50%;border:none;cursor:pointer;background:transparent;
+  display:grid;place-items:center;font-size:clamp(84px,26vw,120px);line-height:1;
+  filter:drop-shadow(0 0 34px rgba(255,77,148,.75));
+  animation:heartbeat 1.7s ease-in-out infinite;
+  user-select:none;touch-action:manipulation;
+}
+.heart-btn::before,.heart-btn::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(255,138,196,.5);
+  animation:ringPulse 2.6s ease-out infinite;
+}
+.heart-btn::after{animation-delay:1.3s;}
+@keyframes ringPulse{
+  0%{transform:scale(.82);opacity:.85;}
+  100%{transform:scale(1.5);opacity:0;}
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1);}
+  14%{transform:scale(1.075);}
+  28%{transform:scale(1);}
+  42%{transform:scale(1.055);}
+  60%{transform:scale(1);}
+}
+.heart-btn.pop{animation:heartPop .32s ease;}
+@keyframes heartPop{
+  0%{transform:scale(1);}
+  45%{transform:scale(.86);}
+  100%{transform:scale(1);}
+}
+.tap-hint{text-align:center;font-size:.83rem;color:var(--muted);margin:2px 0 16px;font-weight:700;}
+
+.surprise-btn{
+  display:block;width:100%;max-width:400px;margin:0 auto 16px;padding:15px;
+  border-radius:18px;border:1px solid rgba(255,209,102,.5);cursor:pointer;
+  background:linear-gradient(135deg,rgba(255,209,102,.22),rgba(255,77,148,.28));
+  color:#fff;font-weight:900;font-size:.95rem;font-family:inherit;
+  box-shadow:0 10px 30px rgba(255,77,148,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  transition:.25s;position:relative;overflow:hidden;
+}
+.surprise-btn::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.35) 50%,transparent 80%);
+  transform:translateX(-140%);animation:sweep 3.4s ease-in-out infinite;
+}
+@keyframes sweep{0%,60%{transform:translateX(-140%);}100%{transform:translateX(140%);}}
+.surprise-btn:active{transform:scale(.97);}
+
+.daily-card{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-radius:20px;padding:14px 16px;max-width:400px;margin:0 auto;
+  background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  border:1px solid var(--glass-brd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);
+}
+.daily-info{display:flex;align-items:center;gap:12px;}
+.daily-icon{font-size:1.7rem;filter:drop-shadow(0 0 12px rgba(255,209,102,.8));animation:floaty 3s ease-in-out infinite;}
+.daily-title{font-weight:900;font-size:.9rem;}
+.daily-desc{font-size:.72rem;color:var(--muted);margin-top:3px;}
+
+/* ---------- CARDS / LISTS ---------- */
+.list{display:flex;flex-direction:column;gap:11px;margin-bottom:6px;}
+.item-card{
+  display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:20px;
+  background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  border:1px solid var(--glass-brd);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 10px 26px rgba(0,0,0,.24);
+  transition:.28s;animation:fadeUp .4s ease;
+}
+.item-card:hover{transform:translateY(-2px);border-color:rgba(255,138,196,.5);box-shadow:0 14px 30px rgba(255,46,99,.2);}
+.item-card.owned{border-color:rgba(120,255,180,.42);background:linear-gradient(150deg,rgba(80,255,160,.14),rgba(255,255,255,.04));}
+.item-card.locked{opacity:.55;}
+.item-card.glow{animation:cardGlow .9s ease;}
+@keyframes cardGlow{
+  0%{box-shadow:0 0 0 rgba(255,209,102,0);}
+  40%{box-shadow:0 0 42px rgba(255,209,102,.95);transform:scale(1.03);}
+  100%{box-shadow:0 10px 26px rgba(0,0,0,.24);transform:scale(1);}
+}
+.item-icon{
+  width:48px;height:48px;flex:0 0 48px;border-radius:16px;display:grid;place-items:center;
+  font-size:1.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 0 18px rgba(255,138,196,.22);
+}
+.gift-icon{animation:floaty 3.4s ease-in-out infinite;}
+.item-body{flex:1 1 auto;min-width:0;}
+.item-name{font-weight:900;font-size:.9rem;margin-bottom:3px;}
+.item-desc{font-size:.72rem;color:var(--muted);line-height:1.6;}
+.item-price{font-size:.74rem;font-weight:800;color:#ffd166;margin-top:5px;}
+.item-card.owned .item-price{color:#7dffb8;}
+.badge{font-size:.66rem;padding:3px 9px;border-radius:99px;font-weight:800;}
+.badge.owned-b{background:rgba(120,255,180,.22);color:#9dffcb;border:1px solid rgba(120,255,180,.45);}
+.badge.lock-b{background:rgba(255,255,255,.12);color:#ddd;border:1px solid rgba(255,255,255,.2);}
+
+.ach-card{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:20px;
+  background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+  border:1px solid var(--glass-brd);transition:.28s;}
+.ach-card.unlocked{border-color:rgba(255,209,102,.55);background:linear-gradient(150deg,rgba(255,209,102,.16),rgba(255,77,148,.09));box-shadow:0 0 26px rgba(255,209,102,.2);}
+.ach-card.locked{opacity:.5;filter:grayscale(.7);}
+.ach-icon{font-size:1.6rem;width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.09);}
+
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:6px;}
+.stat-box{
+  padding:14px;border-radius:20px;text-align:center;
+  background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  border:1px solid var(--glass-brd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 10px 24px rgba(0,0,0,.22);animation:fadeUp .4s ease;
+}
+.stat-box .s-icon{font-size:1.35rem;}
+.stat-box .s-val{font-size:1.15rem;font-weight:900;margin-top:6px;background:linear-gradient(180deg,#fff,#ffc0dd);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.stat-box .s-lbl{font-size:.68rem;color:var(--muted);margin-top:3px;font-weight:700;}
+
+/* ---------- BOTTOM NAV ---------- */
+.bottom-nav{
+  flex:0 0 auto;position:relative;z-index:5;display:flex;justify-content:space-around;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(20,4,15,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid rgba(255,138,196,.22);
+}
+.nav-item{
+  flex:1;border:none;background:transparent;color:rgba(255,255,255,.55);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:14px;
+  font-family:inherit;font-size:.62rem;font-weight:800;transition:.22s;
+}
+.nav-item .n-icon{font-size:1.2rem;transition:.25s;}
+.nav-item.active{color:#fff;background:linear-gradient(160deg,rgba(255,77,148,.28),rgba(176,107,255,.2));}
+.nav-item.active .n-icon{transform:translateY(-2px) scale(1.14);filter:drop-shadow(0 0 10px rgba(255,138,196,.95));}
+
+/* ---------- FLOATING EFFECTS ---------- */
+.float-text{
+  position:fixed;pointer-events:none;z-index:9999;font-weight:900;font-size:1.05rem;
+  color:#fff;text-shadow:0 0 14px rgba(255,46,99,.95),0 2px 6px rgba(0,0,0,.5);
+  transform:translate(-50%,-50%);animation:floatUpText 1s ease-out forwards;
+}
+@keyframes floatUpText{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.7);}
+  22%{opacity:1;transform:translate(-50%,-72%) scale(1.15);}
+  100%{opacity:0;transform:translate(-50%,-165%) scale(1);}
+}
+.particle{
+  position:fixed;pointer-events:none;z-index:9998;font-size:15px;
+  transform:translate(-50%,-50%);animation:particleFly .85s ease-out forwards;
+}
+@keyframes particleFly{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.5);}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3);}
+}
+
+/* ---------- TOASTS ---------- */
+#toastLayer{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:92%;max-width:420px;}
+.toast{
+  width:100%;padding:11px 16px;border-radius:16px;font-size:.82rem;font-weight:800;text-align:center;
+  background:linear-gradient(135deg,rgba(255,77,148,.95),rgba(176,107,255,.92));
+  color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.42),0 0 30px rgba(255,77,148,.5);
+  animation:toastIn .4s cubic-bezier(.2,.9,.3,1.4);border:1px solid rgba(255,255,255,.3);
+}
+.toast.out{animation:toastOut .4s ease forwards;}
+@keyframes toastIn{from{opacity:0;transform:translateY(-24px) scale(.9);}to{opacity:1;transform:none;}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-24px) scale(.92);}}
+
+/* ---------- MODALS ---------- */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(12,2,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:opacity .35s ease, visibility .35s ease;
+}
+.modal-overlay.open{opacity:1;visibility:visible;}
+.modal{
+  width:100%;max-width:440px;max-height:86vh;overflow-y:auto;border-radius:26px;padding:24px 20px;
+  background:linear-gradient(165deg,rgba(58,12,44,.97),rgba(30,5,24,.98));
+  border:1px solid var(--glass-brd);
+  box-shadow:0 26px 70px rgba(0,0,0,.65), 0 0 60px rgba(255,77,148,.2) inset;
+  transform:translateY(22px) scale(.94);transition:transform .4s cubic-bezier(.2,.9,.3,1.4);
+  position:relative;text-align:center;
+}
+.modal-overlay.open .modal{transform:none;}
+.modal::-webkit-scrollbar{width:5px;}
+.modal::-webkit-scrollbar-thumb{background:rgba(255,138,196,.4);border-radius:99px;}
+.modal h3{margin:6px 0 10px;font-size:1.15rem;font-weight:900;}
+.modal p{font-size:.86rem;line-height:1.95;color:#ffdcee;}
+.modal-close{
+  position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;
+  cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:.22s;font-family:inherit;
+}
+.modal-close:hover{background:rgba(255,77,148,.4);transform:rotate(90deg);}
+
+/* Love letter */
+.letter-paper{
+  margin-top:8px;border-radius:20px;padding:24px 20px 30px;position:relative;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,190,215,.16) 0 1px, transparent 1px 34px),
+    linear-gradient(160deg,#fff8f3,#ffe6f1 60%,#ffd9ea);
+  color:#5c0f30;text-align:right;
+  box-shadow:inset 0 0 60px rgba(255,150,190,.45), 0 16px 40px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.7);
+  animation:letterOpen .8s cubic-bezier(.2,.9,.3,1.3);
+}
+@keyframes letterOpen{
+  from{opacity:0;transform:rotateX(-55deg) scale(.92);transform-origin:top center;}
+  to{opacity:1;transform:none;}
+}
+.letter-paper .lp-text{
+  font-size:1rem;line-height:2.15;font-weight:700;white-space:pre-line;
+  font-style:italic;letter-spacing:.2px;
+}
+.letter-paper .lp-seal{
+  position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;
+  background:radial-gradient(circle at 32% 28%,#ff7096,#c81e4a 70%);
+  box-shadow:0 8px 20px rgba(200,30,74,.6), inset 0 -3px 8px rgba(0,0,0,.3);
+  border:2px solid rgba(255,255,255,.35);
+}
+.letter-title{
+  font-size:1.2rem;font-weight:900;color:#ffd9ec;margin-bottom:10px;letter-spacing:.4px;
+  text-shadow:0 0 22px rgba(255,120,180,.7);
+}
+
+/* Surprise */
+.surprise-box{
+  padding:26px 16px;border-radius:22px;margin-top:8px;
+  background:radial-gradient(circle at 50% 0%, rgba(255,209,102,.28), transparent 65%),
+             linear-gradient(150deg,rgba(255,77,148,.3),rgba(176,107,255,.24));
+  border:1px solid rgba(255,209,102,.45);
+  box-shadow:0 0 60px rgba(255,77,148,.45) inset;
+  animation:surpriseIn .9s cubic-bezier(.2,.9,.3,1.4);
+}
+@keyframes surpriseIn{
+  0%{opacity:0;transform:scale(.6) rotate(-6deg);}
+  60%{transform:scale(1.06) rotate(2deg);}
+  100%{opacity:1;transform:none;}
+}
+.surprise-box .sp-emoji{font-size:2.6rem;animation:heartbeat 1.4s ease-in-out infinite;display:inline-block;}
+.surprise-text{
+  font-size:1.02rem;font-weight:900;line-height:2.1;color:#fff;margin-top:10px;
+  text-shadow:0 0 24px rgba(255,120,180,.85);
+}
+.sparkle{position:absolute;font-size:1.1rem;animation:sparkleFly 1.6s ease-out infinite;}
+
+/* Gift reveal */
+.gift-big{font-size:5rem;line-height:1;margin:10px 0 6px;animation:giftPop 1s cubic-bezier(.2,.9,.3,1.5);filter:drop-shadow(0 0 34px rgba(255,209,102,.9));}
+@keyframes giftPop{
+  0%{transform:scale(0) rotate(-140deg);opacity:0;}
+  70%{transform:scale(1.18) rotate(10deg);opacity:1;}
+  100%{transform:scale(1) rotate(0);}
+}
+
+/* Settings */
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.09);}
+.setting-row:last-child{border-bottom:none;}
+.setting-label{font-size:.85rem;font-weight:800;color:#ffe3f1;}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:150px;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,#ff4d94,#b06bff);outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#fff;box-shadow:0 0 12px rgba(255,77,148,.9);cursor:pointer;border:2px solid #ff4d94;
+}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #ff4d94;cursor:pointer;
+}
+.reset-note{font-size:.78rem;color:#ffb3c8;line-height:1.9;margin:12px 0 4px;}
+
+/* Reward modal */
+.reward-amount{
+  font-size:2.2rem;font-weight:900;margin:8px 0;
+  background:linear-gradient(180deg,#fff,#ffd166);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(255,209,102,.85));
+}
+
+@media (max-width:380px){
+  .brand{font-size:.72rem;}
+  .icon-btn{width:38px;height:38px;font-size:1rem;}
+  .love-meta{font-size:.66rem;gap:9px;}
+  .stat-grid{grid-template-columns:1fr;}
+}
+@media (min-width:760px){
+  #content{max-width:620px;margin:0 auto;width:100%;}
+  .game-header{max-width:620px;margin:0 auto;width:100%;}
+  .bottom-nav{max-width:620px;margin:0 auto;width:100%;border-radius:22px 22px 0 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOADING SCREEN ================= -->
+<div class="screen active" id="loadingScreen">
+  <div class="hearts-bg" id="loadHearts"></div>
+  <div class="loading-inner">
+    <div class="load-heart">❤️</div>
+    <h1 class="load-title">تقدیم به عشق زندگی امیر</h1>
+    <div class="loader"><div class="loader-fill"></div></div>
+    <p class="load-sub">در حال ساختن دنیایی از عشق برای تو...</p>
+  </div>
+</div>
+
+<!-- ================= PASSWORD SCREEN ================= -->
+<div class="screen" id="passwordScreen">
+  <div class="hearts-bg" id="passHearts"></div>
+  <div class="pass-card" id="passCard">
+    <div class="lock-icon">🔐</div>
+    <h2>دروازه‌ی مخفی</h2>
+    <p class="hint">اسم کسی که کل زندگی امیره چیه؟</p>
+    <input id="passInput" type="text" placeholder="جواب رو اینجا بنویس..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="btn primary" id="passBtn">ورود به دنیای عشق ❤️</button>
+    <p class="error" id="passError">اوه! این که اسم من نیست... دوباره تلاش کن 💔</p>
+  </div>
+</div>
+
+<!-- ================= GAME SCREEN ================= -->
+<div class="screen" id="gameScreen">
+  <div class="hearts-bg" id="gameHearts"></div>
+
+  <header class="game-header">
+    <div class="topbar">
+      <div class="top-actions">
+        <button class="icon-btn" id="musicBtn" title="موسیقی">🎵</button>
+        <button class="icon-btn" id="settingsBtn" title="تنظیمات">⚙️</button>
+      </div>
+      <div class="brand">دنیای عشق هانیه</div>
+      <button class="icon-btn" id="letterBtn" title="نامه عاشقانه">💌</button>
+    </div>
+
+    <div class="love-bar">
+      <div class="love-main">
+        <span class="love-emoji">❤️</span>
+        <span id="loveValue">۰</span>
+        <span class="love-word">عشق</span>
+      </div>
+      <div class="love-meta">
+        <span>هر کلیک: <b id="clickPower">۱</b></span>
+        <span>در ثانیه: <b id="passiveRate">۰</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+
+    <!-- HOME -->
+    <section class="section active" id="section-home">
+      <div class="heart-stage">
+        <button class="heart-btn" id="bigHeart">❤️</button>
+      </div>
+      <p class="tap-hint">قلب رو لمس کن تا عشق جمع کنی 💖</p>
+      <button class="surprise-btn" id="surpriseBtn">یه سورپرایز برام داری؟</button>
+      <div class="daily-card">
+        <div class="daily-info">
+          <span class="daily-icon">🎁</span>
+          <div>
+            <div class="daily-title">جایزه روزانه</div>
+            <div class="daily-desc" id="dailyDesc">هر روز یه هدیه کوچیک برای تو</div>
+          </div>
+        </div>
+        <button class="btn small" id="dailyBtn">دریافت</button>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="section" id="section-shop">
+      <h2 class="sec-title">🛍️ فروشگاه عشق</h2>
+      <p class="sec-sub">با عشقی که جمع کردی، قدرتش رو بیشتر کن</p>
+      <div class="list" id="shopList"></div>
+
+      <h2 class="sec-title">⏳ درآمد خودکار</h2>
+      <p class="sec-sub">این‌ها بدون کلیک هم برات عشق می‌سازن</p>
+      <div class="list" id="passiveList"></div>
+    </section>
+
+    <!-- GIFTS -->
+    <section class="section" id="section-gifts">
+      <h2 class="sec-title">🎁 هدایای عاشقانه</h2>
+      <p class="sec-sub">با عشق‌هات، هدیه‌های قشنگ باز کن</p>
+      <div class="list" id="giftList"></div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="section" id="section-achievements">
+      <h2 class="sec-title">🏆 دستاوردهای عشق</h2>
+      <p class="sec-sub" id="achProgressText">۰ از ۰ دستاورد باز شده</p>
+      <div class="list" id="achList"></div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section" id="section-stats">
+      <h2 class="sec-title">📊 آمار عشق</h2>
+      <p class="sec-sub">همه‌ی چیزهایی که با هم ساختیم</p>
+      <div class="stat-grid" id="statGrid"></div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-section="home"><span class="n-icon">🏠</span><span>خانه</span></button>
+    <button class="nav-item" data-section="shop"><span class="n-icon">🛍️</span><span>فروشگاه</span></button>
+    <button class="nav-item" data-section="gifts"><span class="n-icon">🎁</span><span>هدایا</span></button>
+    <button class="nav-item" data-section="achievements"><span class="n-icon">🏆</span><span>دستاوردها</span></button>
+    <button class="nav-item" data-section="stats"><span class="n-icon">📊</span><span>آمار</span></button>
+  </nav>
+</div>
+
+<!-- ================= MODALS ================= -->
+
+<!-- Love Letter -->
+<div class="modal-overlay" id="letterModal">
+  <div class="modal">
+    <button class="modal-close" data-close="letterModal">✕</button>
+    <div class="letter-title">💌 نامه‌ای برای تو</div>
+    <div class="letter-paper">
+      <div class="lp-text">هانیه دختر قشنگم این بازی رو طراحی کردم برات دورت بگردم که بدونی چقدر عاشقتم بدونی چقدر میخوامت فداتبشم من بدون تو هیچم هیچ قربونت برم
+امیدوارم خوشت بیاد نفسم</div>
+      <div class="lp-seal">❤️</div>
+    </div>
+    <button class="btn primary" data-close="letterModal" style="margin-top:26px;">دوستت دارم ❤️</button>
+  </div>
+</div>
+
+<!-- Surprise -->
+<div class="modal-overlay" id="surpriseModal">
+  <div class="modal">
+    <button class="modal-close" data-close="surpriseModal">✕</button>
+    <div class="surprise-box">
+      <div class="sp-emoji">💖</div>
+      <div class="surprise-text">هانیه، تو قشنگ‌ترین اتفاق زندگی امیری. ❤️</div>
+    </div>
+    <button class="btn primary" data-close="surpriseModal" style="margin-top:18px;">عاشقتم 🌹</button>
+  </div>
+</div>
+
+<!-- Gift Reveal -->
+<div class="modal-overlay" id="giftModal">
+  <div class="modal">
+    <button class="modal-close" data-close="giftModal">✕</button>
+    <div class="gift-big" id="giftBigEmoji">🌹</div>
+    <h3 id="giftBigName">هدیه</h3>
+    <p id="giftBigMsg"></p>
+    <button class="btn primary" data-close="giftModal" style="margin-top:16px;">عاشقتم ❤️</button>
+  </div>
+</div>
+
+<!-- Daily Reward -->
+<div class="modal-overlay" id="rewardModal">
+  <div class="modal">
+    <button class="modal-close" data-close="rewardModal">✕</button>
+    <div class="gift-big">🎁</div>
+    <h3>جایزه روزانه‌ات</h3>
+    <div class="reward-amount" id="rewardAmount">۰</div>
+    <p id="rewardMsg">امروز هم بهت عشق هدیه دادم 💕</p>
+    <button class="btn primary" data-close="rewardModal" style="margin-top:16px;">ممنونم ❤️</button>
+  </div>
+</div>
+
+<!-- Settings -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <button class="modal-close" data-close="settingsModal">✕</button>
+    <h3>⚙️ تنظیمات</h3>
+    <div class="setting-row">
+      <span class="setting-label">موسیقی</span>
+      <button class="btn small" id="settingsMusicBtn">روشن</button>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">صدا</span>
+      <input type="range" id="volumeRange" min="0" max="100" value="50">
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">حذف پیشرفت بازی</span>
+      <button class="btn small danger" id="resetBtn">ریست</button>
+    </div>
+    <p class="reset-note">با ریست کردن، همه‌ی عشق‌ها، ارتقاها و هدایا پاک می‌شن. این کار برگشت‌پذیر نیست.</p>
+  </div>
+</div>
+
+<!-- Reset Confirm -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal">
+    <button class="modal-close" data-close="resetModal">✕</button>
+    <div class="gift-big" style="font-size:3.2rem;">⚠️</div>
+    <h3>مطمئنی؟</h3>
+    <p>همه‌ی پیشرفت بازی برای همیشه پاک می‌شه. واقعاً می‌خوای این کار رو بکنی؟</p>
+    <div style="display:flex;gap:10px;margin-top:18px;">
+      <button class="btn danger" id="confirmResetBtn" style="flex:1;">بله، پاک کن</button>
+      <button class="btn ghost" data-close="resetModal" style="flex:1;">نه، بی‌خیال</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastLayer"></div>
+<div class="save-indicator" id="saveIndicator">ذخیره شد ✓</div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+
+const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+function toFa(str){ return String(str).replace(/[0-9]/g, d => FA_DIGITS[+d]); }
+function fmt(n){
+  n = Math.floor(Number(n) || 0);
+  const s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+  return toFa((n < 0 ? '-' : '') + s);
+}
+
+/* =========================================================
+   DATA DEFINITIONS
+   ========================================================= */
+const UPGRADES = [
+  { id:'u1', name:'عشق دوبرابر',        desc:'هر کلیک ۲ عشق می‌ده',   cost:100,   power:2,   icon:'💕' },
+  { id:'u2', name:'عشق سه‌برابر',        desc:'هر کلیک ۳ عشق می‌ده',   cost:300,   power:3,   icon:'💖' },
+  { id:'u3', name:'ابَر عشق',            desc:'هر کلیک ۵ عشق می‌ده',   cost:750,   power:5,   icon:'💗' },
+  { id:'u4', name:'مگا عشق',             desc:'هر کلیک ۱۰ عشق می‌ده',  cost:1500,  power:10,  icon:'💝' },
+  { id:'u5', name:'قدرت عشق بی‌نهایت',   desc:'هر کلیک ۲۵ عشق می‌ده',  cost:5000,  power:25,  icon:'💫' },
+  { id:'u6', name:'قلب طلایی',           desc:'هر کلیک ۵۰ عشق می‌ده',  cost:12000, power:50,  icon:'🌟' },
+  { id:'u7', name:'افسانه عشق',          desc:'هر کلیک ۱۰۰ عشق می‌ده', cost:30000, power:100, icon:'👑' }
+];
+
+const PASSIVES = [
+  { id:'p1', name:'نسیم عشق',    desc:'+۱ عشق در هر ثانیه',    cost:500,   rate:1,   icon:'🌸' },
+  { id:'p2', name:'باران عشق',   desc:'+۵ عشق در هر ثانیه',    cost:2500,  rate:5,   icon:'🌧️' },
+  { id:'p3', name:'کهکشان عشق',  desc:'+۲۵ عشق در هر ثانیه',   cost:10000, rate:25,  icon:'🌌' },
+  { id:'p4', name:'خورشید عشق',  desc:'+۱۰۰ عشق در هر ثانیه',  cost:40000, rate:100, icon:'☀️' }
+];
+
+const GIFTS = [
+  { id:'g1', name:'گل رز',          cost:200,   icon:'🌹', desc:'یک رز سرخ، تقدیم به تو',        msg:'این رز سرخ فقط برای توئه، نفسم 🌹' },
+  { id:'g2', name:'خرس عروسکی',     cost:600,   icon:'🧸', desc:'خرس کوچولوی مهربون',            msg:'این خرس کوچولو بغلت می‌کنه وقتی نیستم 🧸' },
+  { id:'g3', name:'شکلات تلخ',      cost:1200,  icon:'🍫', desc:'یه شیرینی برای قلب تو',          msg:'شکلات تلخ با طعم عشق، مخصوص تو 🍫' },
+  { id:'g4', name:'گردنبند قلب',    cost:2500,  icon:'💎', desc:'قلبی که همیشه روی سینه‌ته',      msg:'این قلب همیشه نزدیک قلبت می‌مونه 💎' },
+  { id:'g5', name:'نامه عاشقانه',   cost:5000,  icon:'💌', desc:'کلماتی که از ته دل اومدن',        msg:'هر کلمه‌ش رو با قلبم نوشتم 💌' },
+  { id:'g6', name:'پروانه عشق',     cost:9000,  icon:'🦋', desc:'پروانه‌ای که دور تو می‌چرخه',     msg:'مثل این پروانه، همیشه دور تو می‌چرخم 🦋' },
+  { id:'g7', name:'جعبه سورپرایز',  cost:15000, icon:'🎁', desc:'یه چیز خاص که فقط تو لیاقتشو داری', msg:'تو بهترین سورپرایز زندگی منی 🎁' }
+];
+
+const ACHIEVEMENTS = [
+  { id:'a1',  name:'اولین قلب',          desc:'اولین کلیک رو انجام بده',        icon:'💗', check:s => s.clicks >= 1 },
+  { id:'a2',  name:'۱۰۰ عشق',            desc:'۱۰۰ عشق جمع کن',                 icon:'💞', check:s => s.totalLove >= 100 },
+  { id:'a3',  name:'۱۰۰۰ عشق',           desc:'۱۰۰۰ عشق جمع کن',                icon:'💓', check:s => s.totalLove >= 1000 },
+  { id:'a4',  name:'۱۰۰۰۰ عشق',          desc:'۱۰۰۰۰ عشق جمع کن',               icon:'💖', check:s => s.totalLove >= 10000 },
+  { id:'a5',  name:'اولین خرید',         desc:'اولین ارتقا رو بخر',             icon:'🛍️', check:s => s.upgrades.length >= 1 },
+  { id:'a6',  name:'استاد عشق',          desc:'همه‌ی ارتقاهای کلیک رو بخر',      icon:'👑', check:s => s.upgrades.length >= UPGRADES.length },
+  { id:'a7',  name:'کلیک‌کننده حرفه‌ای',  desc:'۵۰۰ بار روی قلب کلیک کن',        icon:'🖱️', check:s => s.clicks >= 500 },
+  { id:'a8',  name:'کلکسیونر هدیه',      desc:'همه‌ی هدایا رو باز کن',          icon:'🎀', check:s => s.gifts.length >= GIFTS.length },
+  { id:'a9',  name:'عشق ابدی',           desc:'۱۰۰۰۰۰ عشق جمع کن',             icon:'♾️', check:s => s.totalLove >= 100000 },
+  { id:'a10', name:'هدیه‌دار',            desc:'اولین هدیه رو باز کن',          icon:'🎁', check:s => s.gifts.length >= 1 }
+];
+
+/* =========================================================
+   STATE + SAVE
+   ========================================================= */
+const SAVE_KEY = 'hanieh_love_game_v1';
+
+const DEFAULT_STATE = {
+  love: 0,
+  totalLove: 0,
+  clicks: 0,
+  clickPower: 1,
+  upgrades: [],
+  passives: [],
+  gifts: [],
+  achievements: [],
+  lastDaily: null,
+  dailyStreak: 0,
+  musicOn: true,
+  volume: 0.5,
+  version: 1
+};
+
+function loadState(){
+  let base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && typeof parsed === 'object'){
+        Object.keys(DEFAULT_STATE).forEach(k => {
+          if(parsed[k] !== undefined && parsed[k] !== null) base[k] = parsed[k];
+        });
+      }
+    }
+  }catch(e){ console.warn('خطا در خواندن ذخیره:', e); }
+
+  if(!Array.isArray(base.upgrades)) base.upgrades = [];
+  if(!Array.isArray(base.passives)) base.passives = [];
+  if(!Array.isArray(base.gifts)) base.gifts = [];
+  if(!Array.isArray(base.achievements)) base.achievements = [];
+
+  base.love = Math.max(0, Number(base.love) || 0);
+  base.totalLove = Math.max(0, Number(base.totalLove) || 0);
+  base.clicks = Math.max(0, Number(base.clicks) || 0);
+  base.volume = Math.min(1, Math.max(0, Number(base.volume) || 0.5));
+  base.dailyStreak = Math.max(0, Number(base.dailyStreak) || 0);
+  return base;
+}
+
+let state = loadState();
+state.clickPower = computeClickPower();
+
+let saveTimer = null;
+function save(){
+  try{
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    flashSave();
+  }catch(e){ console.warn('خطا در ذخیره:', e); }
+}
+function saveSoon(){
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 350);
+}
+
+let saveFlashTimer = null;
+function flashSave(){
+  const el = $('#saveIndicator');
+  if(!el) return;
+  el.classList.add('show');
+  if(saveFlashTimer) clearTimeout(saveFlashTimer);
+  saveFlashTimer = setTimeout(() => el.classList.remove('show'), 1300);
+}
+
+/* =========================================================
+   DERIVED VALUES
+   ========================================================= */
+function computeClickPower(){
+  let p = 1;
+  UPGRADES.forEach(u => {
+    if(state.upgrades.indexOf(u.id) !== -1 && u.power > p) p = u.power;
+  });
+  return p;
+}
+function computePassive(){
+  let r = 0;
+  PASSIVES.forEach(p => {
+    if(state.passives.indexOf(p.id) !== -1) r += p.rate;
+  });
+  return r;
+}
+function upgradeOwned(id){ return state.upgrades.indexOf(id) !== -1; }
+function passiveOwned(id){ return state.passives.indexOf(id) !== -1; }
+function giftOwned(id){ return state.gifts.indexOf(id) !== -1; }
+function achUnlocked(id){ return state.achievements.indexOf(id) !== -1; }
+
+/* =========================================================
+   WEB AUDIO — ORIGINAL ROMANTIC MELODY
+   ========================================================= */
+const Music = {
+  ctx: null,
+  master: null,
+  melodyOut: null,
+  delay: null,
+  feedback: null,
+  timer: null,
+  playing: false,
+  nextBarTime: 0,
+  barIndex: 0,
+  BAR: 2.4,
+  STEP: 0.3,
+
+  init(){
+    if(this.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    this.ctx = new AC();
+
+    this.master = this.ctx.createGain();
+    this.master.gain.value = state.volume * 0.6;
+    this.master.connect(this.ctx.destination);
+
+    // melody bus with echo
+    this.melodyOut = this.ctx.createGain();
+    this.melodyOut.gain.value = 0.95;
+    this.melodyOut.connect(this.master);
+
+    this.delay = this.ctx.createDelay(1.5);
+    this.delay.delayTime.value = 0.32;
+
+    this.feedback = this.ctx.createGain();
+    this.feedback.gain.value = 0.28;
+
+    this.melodyOut.connect(this.delay);
+    this.delay.connect(this.feedback);
+    this.feedback.connect(this.delay);
+    this.delay.connect(this.master);
+  },
+
+  freq(midi){ return 440 * Math.pow(2, (midi - 69) / 12); },
+
+  note(freq, start, dur, type, vol, out){
+    if(!this.ctx || !out) return;
+    const t = Math.max(start, this.ctx.currentTime);
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    const attack = Math.min(0.12, dur * 0.25);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + attack);
+    g.gain.linearRampToValueAtTime(vol * 0.75, t + dur * 0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g);
+    g.connect(out);
+    osc.start(t);
+    osc.stop(t + dur + 0.08);
+  },
+
+  playBar(time, index){
+    const PROG = [
+      { root: 50, chord: [62, 66, 69] }, // D major
+      { root: 45, chord: [61, 64, 69] }, // A major
+      { root: 47, chord: [62, 66, 71] }, // B minor
+      { root: 43, chord: [62, 67, 71] }  // G major
+    ];
+    const MELODY = [
+      [[78,0,2],[81,2,2],[78,4,1],[76,5,1],[74,6,2]],
+      [[76,0,2],[73,2,2],[76,4,2],[69,6,2]],
+      [[74,0,2],[78,2,2],[71,4,2],[74,6,2]],
+      [[71,0,2],[74,2,2],[67,4,2],[71,6,2]],
+      [[81,0,2],[78,2,2],[76,4,2],[78,6,2]],
+      [[76,0,2],[73,2,2],[69,4,4]],
+      [[78,0,2],[74,2,2],[71,4,4]],
+      [[74,0,2],[71,2,2],[67,4,4]]
+    ];
+
+    const chord = PROG[index % 4];
+    const mel = MELODY[index % 8];
+
+    // soft pad
+    for(let i = 0; i < chord.chord.length; i++){
+      this.note(this.freq(chord.chord[i]), time + i * 0.05, this.BAR * 0.95, 'triangle', 0.045, this.master);
+    }
+    // warm bass
+    this.note(this.freq(chord.root), time, this.BAR * 0.92, 'sine', 0.11, this.master);
+
+    // melody
+    for(let i = 0; i < mel.length; i++){
+      const n = mel[i];
+      this.note(this.freq(n[0]), time + n[1] * this.STEP, n[2] * this.STEP * 0.92, 'triangle', 0.072, this.melodyOut);
+    }
+  },
+
+  tick(){
+    if(!this.ctx || !this.playing) return;
+    const now = this.ctx.currentTime;
+    let guard = 0;
+    while(this.nextBarTime < now + 1.2 && guard < 12){
+      this.playBar(this.nextBarTime, this.barIndex);
+      this.nextBarTime += this.BAR;
+      this.barIndex++;
+      guard++;
+    }
+  },
+
+  start(){
+    this.init();
+    if(!this.ctx) return;
+    if(this.ctx.state === 'suspended' && this.ctx.resume) this.ctx.resume();
+    if(this.playing) return;
+    this.playing = true;
+    const now = this.ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setValueAtTime(Math.max(0.0001, this.master.gain.value), now);
+    this.master.gain.linearRampToValueAtTime(Math.max(0.0001, state.volume * 0.6), now + 0.8);
+    this.nextBarTime = now + 0.15;
+    this.barIndex = 0;
+    this.tick();
+    this.timer = setInterval(() => this.tick(), 200);
+  },
+
+  stop(){
+    if(!this.playing) return;
+    this.playing = false;
+    if(this.timer) clearInterval(this.timer);
+    this.timer = null;
+    if(!this.ctx) return;
+    const now = this.ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setValueAtTime(Math.max(0.0001, this.master.gain.value), now);
+    this.master.gain.linearRampToValueAtTime(0.0001, now + 0.45);
+  },
+
+  setVolume(v){
+    state.volume = v;
+    if(this.ctx && this.playing){
+      const now = this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(now);
+      this.master.gain.setValueAtTime(Math.max(0.0001, this.master.gain.value), now);
+      this.master.gain.linearRampToValueAtTime(Math.max(0.0001, v * 0.6), now + 0.15);
+    }
+  }
+};
+
+/* Small interaction blips */
+function blip(kind){
+  try{
+    Music.init();
+    if(!Music.ctx) return;
+    const ctx = Music.ctx;
+    if(ctx.state === 'suspended' && ctx.resume) ctx.resume();
+    const now = ctx.currentTime;
+    const notes = kind === 'buy' ? [72, 76, 79, 84] : kind === 'error' ? [58, 55] : [79, 83];
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = kind === 'error' ? 'sawtooth' : 'sine';
+    osc.frequency.setValueAtTime(Music.freq(notes[0]), now);
+    osc.frequency.exponentialRampToValueAtTime(Music.freq(notes[notes.length - 1]), now + 0.16);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(kind === 'error' ? 0.05 : 0.08, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.32);
+  }catch(e){ /* silent */ }
+}
+
+/* =========================================================
+   UI HELPERS
+   ========================================================= */
+function showToast(msg){
+  const layer = $('#toastLayer');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  layer.appendChild(t);
+  setTimeout(() => {
+    t.classList.add('out');
+    setTimeout(() => t.remove(), 420);
+  }, 2600);
+}
+
+function openModal(id){
+  const el = document.getElementById(id);
+  if(el) el.classList.add('open');
+}
+function closeModal(id){
+  const el = document.getElementById(id);
+  if(el) el.classList.remove('open');
+}
+
+function makeHearts(container, count){
+  if(!container) return;
+  const icons = ['❤️','💖','💕','💗','💓','💘'];
+  for(let i = 0; i < count; i++){
+    const h = document.createElement('span');
+    h.className = 'bg-heart';
+    h.textContent = icons[i % icons.length];
+    h.style.left = (Math.random() * 100) + '%';
+    h.style.fontSize = (10 + Math.random() * 22) + 'px';
+    h.style.animationDuration = (9 + Math.random() * 11) + 's';
+    h.style.animationDelay = (-Math.random() * 20) + 's';
+    h.style.opacity = (0.12 + Math.random() * 0.32).toFixed(2);
+    container.appendChild(h);
+  }
+}
+
+function spawnFloat(x, y, text){
+  const el = document.createElement('div');
+  el.className = 'float-text';
+  el.textContent = text;
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1050);
+}
+
+function spawnParticles(x, y){
+  const icons = ['💖','💕','✨','💗','💫'];
+  for(let i = 0; i < 6; i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = icons[i % icons.length];
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 45 + Math.random() * 75;
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    p.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+    p.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  }
+}
+
+/* =========================================================
+   CORE: CLICKING
+   ========================================================= */
+const heartBtn = $('#bigHeart');
+
+function handleHeartClick(e){
+  e.preventDefault();
+  const gain = computeClickPower();
+  state.love += gain;
+  state.totalLove += gain;
+  state.clicks += 1;
+
+  const rect = heartBtn.getBoundingClientRect();
+  const x = (e.clientX !== undefined && e.clientX !== null) ? e.clientX : rect.left + rect.width / 2;
+  const y = (e.clientY !== undefined && e.clientY !== null) ? e.clientY : rect.top + rect.height / 2;
+
+  spawnFloat(x, y, '+' + fmt(gain) + ' عشق');
+  spawnParticles(x, y);
+
+  heartBtn.classList.remove('pop');
+  void heartBtn.offsetWidth;
+  heartBtn.classList.add('pop');
+
+  blip('click');
+
+  checkAchievements();
+  updateUI();
+  saveSoon();
+}
+
+if(heartBtn){
+  heartBtn.addEventListener('pointerdown', handleHeartClick);
+  heartBtn.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+/* =========================================================
+   ACHIEVEMENTS
+   ========================================================= */
+function checkAchievements(){
+  const newly = [];
+  ACHIEVEMENTS.forEach(a => {
+    if(!achUnlocked(a.id)){
+      let ok = false;
+      try{ ok = !!a.check(state); }catch(e){ ok = false; }
+      if(ok){
+        state.achievements.push(a.id);
+        newly.push(a);
+      }
+    }
+  });
+  if(newly.length){
+    newly.forEach((a, i) => {
+      setTimeout(() => showToast('🏆 دستاورد جدید: ' + a.name), i * 650);
+    });
+    save();
+  }
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function updateUI(){
+  const loveEl = $('#loveValue');
+  if(loveEl) loveEl.textContent = fmt(state.love);
+
+  const cpEl = $('#clickPower');
+  if(cpEl) cpEl.textContent = fmt(computeClickPower());
+
+  const prEl = $('#passiveRate');
+  if(prEl) prEl.textContent = fmt(computePassive());
+
+  // light affordability refresh on shop buttons
+  $$('[data-buy-upgrade]').forEach(btn => {
+    const id = btn.getAttribute('data-buy-upgrade');
+    const u = UPGRADES.find(x => x.id === id);
+    if(!u) return;
+    const owned = upgradeOwned(id);
+    const idx = UPGRADES.indexOf(u);
+    const prevOwned = idx === 0 || upgradeOwned(UPGRADES[idx - 1].id);
+    const can = !owned && prevOwned && state.love >= u.cost;
+    btn.disabled = !can;
+  });
+  $$('[data-buy-passive]').forEach(btn => {
+    const id = btn.getAttribute('data-buy-passive');
+    const p = PASSIVES.find(x => x.id === id);
+    if(!p) return;
+    const can = !passiveOwned(id) && state.love >= p.cost;
+    btn.disabled = !can;
+  });
+  $$('[data-buy-gift]').forEach(btn => {
+    const id = btn.getAttribute('data-buy-gift');
+    const g = GIFTS.find(x => x.id === id);
+    if(!g) return;
+    const can = !giftOwned(id) && state.love >= g.cost;
+    btn.disabled = !can;
+  });
+
+  updateDailyCard();
+
+  if(currentSection === 'stats') renderStats();
+  if(currentSection === 'achievements') renderAchievements();
+}
+
+function renderShop(){
+  const list = $('#shopList');
+  if(!list) return;
+  list.innerHTML = UPGRADES.map((u, i) => {
+    const owned = upgradeOwned(u.id);
+    const prevOwned = i === 0 || upgradeOwned(UPGRADES[i - 1].id);
+    const locked = !owned && !prevOwned;
+    const canBuy = !owned && prevOwned && state.love >= u.cost;
+
+    let statusBadge = '';
+    if(owned) statusBadge = '<span class="badge owned-b">خریداری شده</span>';
+    else if(locked) statusBadge = '<span class="badge lock-b">🔒 قفل</span>';
+
+    return '<div class="item-card ' + (owned ? 'owned ' : '') + (locked ? 'locked' : '') + '">' +
+      '<div class="item-icon">' + u.icon + '</div>' +
+      '<div class="item-body">' +
+        '<div class="item-name">' + u.name + ' ' + statusBadge + '</div>' +
+        '<div class="item-desc">' + u.desc + '</div>' +
+        '<div class="item-price">' + (owned ? '✅ فعال' : '💰 ' + fmt(u.cost) + ' عشق') + '</div>' +
+      '</div>' +
+      '<button class="btn small" data-buy-upgrade="' + u.id + '" ' + (canBuy ? '' : 'disabled') + '>' +
+        (owned ? '✓' : (locked ? '🔒' : 'خرید')) +
+      '</button>' +
+    '</div>';
+  }).join('');
+}
+
+function renderPassives(){
+  const list = $('#passiveList');
+  if(!list) return;
+  list.innerHTML = PASSIVES.map(p => {
+    const owned = passiveOwned(p.id);
+    const canBuy = !owned && state.love >= p.cost;
+    return '<div class="item-card ' + (owned ? 'owned' : '') + '">' +
+      '<div class="item-icon">' + p.icon + '</div>' +
+      '<div class="item-body">' +
+        '<div class="item-name">' + p.name + (owned ? ' <span class="badge owned-b">فعال</span>' : '') + '</div>' +
+        '<div class="item-desc">' + p.desc + '</div>' +
+        '<div class="item-price">' + (owned ? '✅ در حال کار' : '💰 ' + fmt(p.cost) + ' عشق') + '</div>' +
+      '</div>' +
+      '<button class="btn small" data-buy-passive="' + p.id + '" ' + (canBuy ? '' : 'disabled') + '>' +
+        (owned ? '✓' : 'خرید') +
+      '</button>' +
+    '</div>';
+  }).join('');
+}
+
+function renderGifts(){
+  const list = $('#giftList');
+  if(!list) return;
+  list.innerHTML = GIFTS.map(g => {
+    const owned = giftOwned(g.id);
+    const canBuy = !owned && state.love >= g.cost;
+    return '<div class="item-card gift-card ' + (owned ? 'owned' : '') + '">' +
+      '<div class="item-icon gift-icon">' + g.icon + '</div>' +
+      '<div class="item-body">' +
+        '<div class="item-name">' + g.name + (owned ? ' <span class="badge owned-b">باز شده</span>' : '') + '</div>' +
+        '<div class="item-desc">' + g.desc + '</div>' +
+        '<div class="item-price">' + (owned ? '✅ در کلکسیونت' : '💰 ' + fmt(g.cost) + ' عشق') + '</div>' +
+      '</div>' +
+      '<button class="btn small" data-buy-gift="' + g.id + '" ' + (canBuy ? '' : 'disabled') + '>' +
+        (owned ? '✓' : 'باز کن') +
+      '</button>' +
+    '</div>';
+  }).join('');
+}
+
+function renderAchievements(){
+  const list = $('#achList');
+  if(!list) return;
+  list.innerHTML = ACHIEVEMENTS.map(a => {
+    const unlocked = achUnlocked(a.id);
+    return '<div class="ach-card ' + (unlocked ? 'unlocked' : 'locked') + '">' +
+      '<div class="ach-icon">' + (unlocked ? a.icon : '🔒') + '</div>' +
+      '<div class="item-body">' +
+        '<div class="item-name">' + a.name + '</div>' +
+        '<div class="item-desc">' + a.desc + '</div>' +
+      '</div>' +
+      (unlocked ? '<span class="badge owned-b">باز شد</span>' : '<span class="badge lock-b">قفل</span>') +
+    '</div>';
+  }).join('');
+
+  const p = $('#achProgressText');
+  if(p) p.textContent = fmt(state.achievements.length) + ' از ' + fmt(ACHIEVEMENTS.length) + ' دستاورد باز شده';
+}
+
+function renderStats(){
+  const grid = $('#statGrid');
+  if(!grid) return;
+  const items = [
+    { icon:'💖', label:'موجودی عشق', value: fmt(state.love) },
+    { icon:'✨', label:'کل عشق جمع‌آوری شده', value: fmt(state.totalLove) },
+    { icon:'👆', label:'تعداد کلیک‌ها', value: fmt(state.clicks) },
+    { icon:'⚡', label:'قدرت هر کلیک', value: fmt(computeClickPower()) },
+    { icon:'⏳', label:'عشق در ثانیه', value: fmt(computePassive()) },
+    { icon:'🛍️', label:'ارتقاهای خریداری شده', value: fmt(state.upgrades.length + state.passives.length) },
+    { icon:'🏆', label:'دستاوردهای باز شده', value: fmt(state.achievements.length) + ' از ' + fmt(ACHIEVEMENTS.length) },
+    { icon:'🎁', label:'هدایای باز شده', value: fmt(state.gifts.length) + ' از ' + fmt(GIFTS.length) }
+  ];
+  grid.innerHTML = items.map(it =>
+    '<div class="stat-box">' +
+      '<div class="s-icon">' + it.icon + '</div>' +
+      '<div class="s-val">' + it.value + '</div>' +
+      '<div class="s-lbl">' + it.label + '</div>' +
+    '</div>'
+  ).join('');
+}
+
+/* =========================================================
+   SHOP PURCHASES
+   ========================================================= */
+function buyUpgrade(id){
+  const idx = UPGRADES.findIndex(u => u.id === id);
+  if(idx === -1) return;
+  const u = UPGRADES[idx];
+  if(upgradeOwned(id)) return;
+  if(idx > 0 && !upgradeOwned(UPGRADES[idx - 1].id)){
+    showToast('اول باید ارتقای قبلی رو بخری 🔒');
+    return;
+  }
+  if(state.love < u.cost){
+    showToast('عشق کافی نداری عزیزم 💔');
+    blip('error');
+    return;
+  }
+  state.love -= u.cost;
+  state.upgrades.push(u.id);
+  state.clickPower = computeClickPower();
+
+  blip('buy');
+  showToast('🎉 ' + u.name + ' خریداری شد!');
+  checkAchievements();
+  save();
+  updateUI();
+  renderShop();
+
+  const btn = $('[data-buy-upgrade="' + id + '"]');
+  if(btn){
+    const card = btn.closest('.item-card');
+    if(card){
+      card.classList.add('glow');
+      setTimeout(() => card.classList.remove('glow'), 950);
+    }
+  }
+}
+
+function buyPassive(id){
+  const p = PASSIVES.find(x => x.id === id);
+  if(!p) return;
+  if(passiveOwned(id)) return;
+  if(state.love < p.cost){
+    showToast('عشق کافی نداری عزیزم 💔');
+    blip('error');
+    return;
+  }
+  state.love -= p.cost;
+  state.passives.push(p.id);
+
+  blip('buy');
+  showToast('⏳ ' + p.name + ' فعال شد!');
+  checkAchievements();
+  save();
+  updateUI();
+  renderPassives();
+}
+
+function buyGift(id){
+  const g = GIFTS.find(x => x.id === id);
+  if(!g) return;
+  if(giftOwned(id)) return;
+  if(state.love < g.cost){
+    showToast('عشق کافی نداری عزیزم 💔');
+    blip('error');
+    return;
+  }
+  state.love -= g.cost;
+  state.gifts.push(id);
+
+  blip('buy');
+  checkAchievements();
+  save();
+  updateUI();
+  renderGifts();
+
+  $('#giftBigEmoji').textContent = g.icon;
+  $('#giftBigName').textContent = g.name;
+  $('#giftBigMsg').textContent = g.msg;
+  openModal('giftModal');
+  showToast('🎁 ' + g.name + ' باز شد!');
+}
+
+/* =========================================================
+   DAILY REWARD
+   ========================================================= */
+function keyOf(d){
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+}
+function todayKey(){ return keyOf(new Date()); }
+function yesterdayKey(){
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return keyOf(d);
+}
+function canClaimDaily(){ return state.lastDaily !== todayKey(); }
+
+function updateDailyCard(){
+  const btn = $('#dailyBtn');
+  const desc = $('#dailyDesc');
+  if(!btn || !desc) return;
+  if(canClaimDaily()){
+    btn.disabled = false;
+    btn.textContent = 'دریافت';
+    const streakNext = (state.lastDaily === yesterdayKey()) ? state.dailyStreak + 1 : 1;
+    const reward = 300 + Math.min(streakNext - 1, 6) * 150;
+    desc.textContent = 'جایزه امروز: ' + fmt(reward) + ' عشق';
+  }else{
+    btn.disabled = true;
+    btn.textContent = '✓ گرفتی';
+    desc.textContent = 'فردا دوباره بیا 💕';
+  }
+}
+
+function claimDaily(){
+  if(!canClaimDaily()){
+    showToast('امروز جایزه‌ات رو گرفتی، فردا دوباره بیا 💕');
+    return;
+  }
+  const continueStreak = (state.lastDaily === yesterdayKey());
+  state.dailyStreak = continueStreak ? state.dailyStreak + 1 : 1;
+
+  const reward = 300 + Math.min(state.dailyStreak - 1, 6) * 150;
+  state.love += reward;
+  state.totalLove += reward;
+  state.lastDaily = todayKey();
+
+  blip('buy');
+  $('#rewardAmount').textContent = '+' + fmt(reward) + ' عشق';
+  $('#rewardMsg').textContent = 'روز ' + toFa(state.dailyStreak) + ' از عشق ما 💕';
+  openModal('rewardModal');
+
+  checkAchievements();
+  save();
+  updateUI();
+  updateDailyCard();
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+let currentSection = 'home';
+
+function showSection(name){
+  currentSection = name;
+  $$('.section').forEach(s => s.classList.toggle('active', s.id === 'section-' + name));
+  $$('.nav-item').forEach(b => b.classList.toggle('active', b.getAttribute('data-section') === name));
+
+  if(name === 'shop'){ renderShop(); renderPassives(); }
+  if(name === 'gifts'){ renderGifts(); }
+  if(name === 'achievements'){ renderAchievements(); }
+  if(name === 'stats'){ renderStats(); }
+
+  const content = $('#content');
+  if(content) content.scrollTop = 0;
+  updateUI();
+}
+
+$$('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => showSection(btn.getAttribute('data-section')));
+});
+
+/* =========================================================
+   MUSIC CONTROLS
+   ========================================================= */
+function updateMusicBtn(){
+  const btn = $('#musicBtn');
+  if(btn){
+    btn.textContent = state.musicOn ? '🎵' : '🔇';
+    btn.classList.toggle('on', state.musicOn);
+  }
+  const sb = $('#settingsMusicBtn');
+  if(sb) sb.textContent = state.musicOn ? 'روشن' : 'خاموش';
+}
+
+function toggleMusic(){
+  state.musicOn = !state.musicOn;
+  if(state.musicOn) Music.start();
+  else Music.stop();
+  updateMusicBtn();
+  save();
+  showToast(state.musicOn ? '🎵 موسیقی روشن شد' : '🔇 موسیقی خاموش شد');
+}
+
+const musicBtnEl = $('#musicBtn');
+if(musicBtnEl) musicBtnEl.addEventListener('click', toggleMusic);
+
+const settingsMusicBtnEl = $('#settingsMusicBtn');
+if(settingsMusicBtnEl) settingsMusicBtnEl.addEventListener('click', toggleMusic);
+
+const volumeRangeEl = $('#volumeRange');
+if(volumeRangeEl){
+  volumeRangeEl.value = Math.round(state.volume * 100);
+  volumeRangeEl.addEventListener('input', function(){
+    const v = Number(this.value) / 100;
+    Music.setVolume(v);
+    state.volume = v;
+    saveSoon();
+  });
+}
+
+/* =========================================================
+   MODAL TRIGGERS + GLOBAL DELEGATION
+   ========================================================= */
+const letterBtnEl = $('#letterBtn');
+if(letterBtnEl) letterBtnEl.addEventListener('click', () => openModal('letterModal'));
+
+const surpriseBtnEl = $('#surpriseBtn');
+if(surpriseBtnEl){
+  surpriseBtnEl.addEventListener('click', () => {
+    openModal('surpriseModal');
+    blip('buy');
+    spawnParticles(window.innerWidth / 2, window.innerHeight / 2);
+  });
+}
+
+const settingsBtnEl = $('#settingsBtn');
+if(settingsBtnEl) settingsBtnEl.addEventListener('click', () => openModal('settingsModal'));
+
+const resetBtnEl = $('#resetBtn');
+if(resetBtnEl){
+  resetBtnEl.addEventListener('click', () => {
+    closeModal('settingsModal');
+    openModal('resetModal');
+  });
+}
+
+const confirmResetBtnEl = $('#confirmResetBtn');
+if(confirmResetBtnEl){
+  confirmResetBtnEl.addEventListener('click', () => {
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    state.clickPower = computeClickPower();
+    closeModal('resetModal');
+    closeModal('settingsModal');
+    renderShop();
+    renderPassives();
+    renderGifts();
+    renderAchievements();
+    renderStats();
+    updateUI();
+    updateDailyCard();
+    updateMusicBtn();
+    save();
+    showToast('بازی از نو شروع شد 💫');
+  });
+}
+
+const dailyBtnEl = $('#dailyBtn');
+if(dailyBtnEl) dailyBtnEl.addEventListener('click', claimDaily);
+
+/* Global click delegation */
+document.addEventListener('click', function(e){
+  // close buttons
+  const closer = e.target.closest('[data-close]');
+  if(closer){
+    closeModal(closer.getAttribute('data-close'));
+    return;
+  }
+  // overlay background click
+  if(e.target.classList && e.target.classList.contains('modal-overlay')){
+    e.target.classList.remove('open');
+    return;
+  }
+  // shop purchases
+  const bu = e.target.closest('[data-buy-upgrade]');
+  if(bu){ buyUpgrade(bu.getAttribute('data-buy-upgrade')); return; }
+
+  const bp = e.target.closest('[data-buy-passive]');
+  if(bp){ buyPassive(bp.getAttribute('data-buy-passive')); return; }
+
+  const bg = e.target.closest('[data-buy-gift]');
+  if(bg){ buyGift(bg.getAttribute('data-buy-gift')); return; }
+});
+
+/* =========================================================
+   PASSWORD SCREEN
+   ========================================================= */
+function normalizePass(str){
+  return String(str || '')
+    .trim()
+    .replace(/ي/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/[\u200c\u200e\u200f\u200b]/g, '')
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
+const CORRECT_PASS = normalizePass('هانیه');
+let passLocked = false;
+
+function tryPassword(){
+  if(passLocked) return;
+  const input = $('#passInput');
+  const err = $('#passError');
+  const card = $('#passCard');
+  if(!input) return;
+
+  const value = normalizePass(input.value);
+
+  if(value === CORRECT_PASS){
+    passLocked = true;
+    if(err) err.classList.remove('show');
+    if(Music.ctx && Music.ctx.state === 'suspended' && Music.ctx.resume) Music.ctx.resume();
+    if(state.musicOn) Music.start();
+
+    const screen = $('#passwordScreen');
+    if(screen) screen.classList.remove('active');
+
+    setTimeout(() => {
+      enterGame();
+    }, 620);
+  }else{
+    blip('error');
+    if(err) err.classList.add('show');
+    if(card){
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+    input.value = '';
+    input.focus();
+    setTimeout(() => {
+      if(err) err.classList.remove('show');
+    }, 2600);
+  }
+}
+
+const passBtnEl = $('#passBtn');
+if(passBtnEl) passBtnEl.addEventListener('click', tryPassword);
+
+const passInputEl = $('#passInput');
+if(passInputEl){
+  passInputEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.keyCode === 13){
+      e.preventDefault();
+      tryPassword();
+    }
+  });
+}
+
+/* =========================================================
+   ENTER GAME
+   ========================================================= */
+function enterGame(){
+  const gs = $('#gameScreen');
+  if(gs) gs.classList.add('active');
+
+  state.clickPower = computeClickPower();
+
+  renderShop();
+  renderPassives();
+  renderGifts();
+  renderAchievements();
+  renderStats();
+  updateUI();
+  updateDailyCard();
+  updateMusicBtn();
+  showSection('home');
+
+  if(volumeRangeEl) volumeRangeEl.value = Math.round(state.volume * 100);
+
+  spawnParticles(window.innerWidth / 2, window.innerHeight / 2);
+  showToast('خوش اومدی هانیه جان ❤️');
+}
+
+/* =========================================================
+   PASSIVE INCOME LOOP
+   ========================================================= */
+let passiveInterval = null;
+function startPassiveLoop(){
+  if(passiveInterval) clearInterval(passiveInterval);
+  passiveInterval = setInterval(() => {
+    const rate = computePassive();
+    if(rate > 0){
+      state.love += rate;
+      state.totalLove += rate;
+      checkAchievements();
+      updateUI();
+      saveSoon();
+    }
+  }, 1000);
+}
+
+/* =========================================================
+   AUTOPLAY UNLOCK
+   ========================================================= */
+function armAudioUnlock(){
+  function start(){
+    if(state.musicOn){
+      Music.init();
+      Music.start();
+    }
+    document.removeEventListener('pointerdown', start);
+    document.removeEventListener('keydown', start);
+    document.removeEventListener('touchstart', start);
+  }
+  document.addEventListener('pointerdown', start);
+  document.addEventListener('keydown', start);
+  document.addEventListener('touchstart', start);
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+(function init(){
+  makeHearts($('#loadHearts'), 16);
+  makeHearts($('#passHearts'), 14);
+  makeHearts($('#gameHearts'), 18);
+
+  updateMusicBtn();
+  if(volumeRangeEl) volumeRangeEl.value = Math.round(state.volume * 100);
+  startPassiveLoop();
+  armAudioUnlock();
+  updateDailyCard();
+
+  // exactly 3 seconds loading
+  setTimeout(() => {
+    const load = $('#loadingScreen');
+    const pass = $('#passwordScreen');
+    if(load) load.classList.remove('active');
+    if(pass) pass.classList.add('active');
+    setTimeout(() => {
+      const inp = $('#passInput');
+      if(inp) inp.focus();
+    }, 500);
+  }, 3000);
+
+  // keep data safe on exit
+  window.addEventListener('beforeunload', () => {
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){}
+  });
+
+  // visibility change -> save
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden) save();
+  });
+})();
+</script>
+</body>
+</html>
